@@ -1,5 +1,6 @@
-
+import { Suspense } from "react";
 import CharacterList from "./components/CharacterList";
+import Loading from "./components/Loading";
 
 export default function App() {
   return (
@@ -17,21 +18,12 @@ export default function App() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
-        <CharacterList />
+        {/* Suspense for loading */}
+        <Suspense fallback={<Loading />}>
+          <CharacterList />
+        </Suspense>
       </main>
     </div>
   );
 }
 
-
-
-// import CharacterList from "./components/CharacterList";
-
-// export default function App() {
-//   return (
-//     <div style={{ padding: "20px" }}>
-//       {/* <h1>🧪 Rick & Morty Explorer</h1> */}
-//       <CharacterList />
-//     </div>
-//   );
-// }
